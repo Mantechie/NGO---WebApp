@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Our Projects — InAmigos Foundation</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .proj-full {
+      background:var(--white); border-radius:var(--radius-lg); overflow:hidden;
+      box-shadow:var(--shadow-sm); display:grid; grid-template-columns:320px 1fr;
+      margin-bottom:36px; transition:box-shadow .25s;
+    }
+    .proj-full:hover { box-shadow:var(--shadow-lg); }
+    .proj-full:nth-child(even) { grid-template-columns:1fr 320px; direction:rtl; }
+    .proj-full:nth-child(even) > * { direction:ltr; }
+    .proj-thumb-lg {
+      display:flex; align-items:center; justify-content:center;
+      font-size:90px; min-height:280px;
+    }
+    .proj-detail { padding:40px; display:flex; flex-direction:column; justify-content:center; }
+    .proj-detail .kicker { font-size:.72rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; margin-bottom:8px; }
+    .proj-detail h2 { font-size:1.7rem; color:var(--green-deep); margin-bottom:14px; }
+    .proj-detail p  { font-size:.92rem; color:var(--ink-muted); line-height:1.8; margin-bottom:16px; }
+    .proj-metrics { display:flex; gap:24px; flex-wrap:wrap; margin:18px 0; }
+    .pm { text-align:center; }
+    .pm .pv { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:900; color:var(--amber); }
+    .pm .pk { font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-muted); }
+    .proj-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    .ptag { background:var(--amber-pale); border:1px solid rgba(224,123,57,.2); color:var(--green-deep); font-size:.75rem; font-weight:600; padding:5px 13px; border-radius:6px; }
+
+    .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:48px; }
+    .fb { background:var(--white); border:1.5px solid var(--border); color:var(--ink-muted); font-size:.82rem; font-weight:600; padding:9px 20px; border-radius:50px; cursor:pointer; transition:all .2s; font-family:'DM Sans',sans-serif; }
+    .fb:hover,.fb.on { background:var(--green-deep); color:#fff; border-color:var(--green-deep); }
+
+    @media(max-width:860px) {
+      .proj-full,.proj-full:nth-child(even) { grid-template-columns:1fr; direction:ltr; }
+      .proj-thumb-lg { min-height:180px; }
+    }
+  </style>
+</head>
+<body>
+<header id="site-header">
+  <a href="index.html" class="logo-wrap">
+    <div class="logo-icon">🤝</div>
+    <div><div class="logo-text">InAmigos Foundation</div><div class="logo-sub">Empowering Lives Since 2020</div></div>
+  </a>
+  <nav>
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="projects.html" class="active">Projects</a><a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a><a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a> <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn-nav">Donate ❤️</a>
+  </nav>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</header>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" class="active">Projects</a>
+  <a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a><a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn-nav">Donate Now</a>
+</div>
+
+<div class="page-banner">
+  <div class="breadcrumb"><a href="index.html">Home</a> › Projects</div>
+  <h1>Our <em>Six</em> Projects</h1>
+  <p>Six transformative initiatives tackling the most critical social challenges — from hunger to education, from animal welfare to environmental conservation.</p>
+</div>
+
+<section class="pad" style="background:var(--cream)">
+  <div class="container">
+    <div class="filter-bar reveal">
+      <button class="fb on">All Projects</button>
+      <button class="fb open">Education</button>
+      <button class="fb open">Welfare</button>
+      <button class="fb open">Environment</button>
+      <button class="fb open">Women</button>
+      <button class="fb open">Skills</button>
+    </div>
+
+    <!-- SEVA -->
+    <div class="proj-full reveal">
+      <div class="proj-thumb-lg" style="background:linear-gradient(135deg,#FDF0E6,#F5A96A50)">🍱</div>
+      <div class="proj-detail">
+        <div class="kicker" style="color:var(--amber)">Project Seva · Welfare</div>
+        <h2>Serving Humanity with Compassion</h2>
+        <p>Project Seva is InAmigos Foundation's flagship food and clothing distribution initiative. We believe that no human being should go hungry or face the harsh realities of poverty without support. Through a network of dedicated volunteers, we organise regular distribution drives across communities, providing nutritious meals, warm clothing, and essential supplies to the underprivileged.</p>
+        <div class="proj-metrics">
+          <div class="pm"><div class="pv">50,000+</div><div class="pk">Meals Served</div></div>
+          <div class="pm"><div class="pv">28</div><div class="pk">States</div></div>
+          <div class="pm"><div class="pv">200+</div><div class="pk">Volunteers</div></div>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">🍽️ Food Distribution</span>
+          <span class="ptag">👕 Clothing Drives</span>
+          <span class="ptag">🤲 Community Support</span>
+        </div>
+        <div style="margin-top:22px;"><a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn btn-primary">Support This Project</a></div>
+      </div>
+    </div>
+
+    <!-- BACHPANSHALA -->
+    <div class="proj-full reveal">
+      <div class="proj-thumb-lg" style="background:linear-gradient(135deg,#EAF7EF,#4C947550)">📚</div>
+      <div class="proj-detail">
+        <div class="kicker" style="color:var(--green-mid)">Project BachpanSala · Education</div>
+        <h2>Nurturing Young Minds, Building Bright Futures</h2>
+        <p>BachpanSala bridges the education gap for underprivileged children by providing not just basic school support, but also digital literacy training and life skills development. We create safe, inspiring learning environments where every child has the opportunity to discover their potential. Our volunteers act as mentors and educators, giving children the tools to build better futures for themselves and their communities.</p>
+        <div class="proj-metrics">
+          <div class="pm"><div class="pv" style="color:var(--green-mid)">Digital</div><div class="pk">Literacy Training</div></div>
+          <div class="pm"><div class="pv" style="color:var(--green-mid)">Life</div><div class="pk">Skills Development</div></div>
+          <div class="pm"><div class="pv" style="color:var(--green-mid)">Free</div><div class="pk">Education Access</div></div>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">📖 Free Education</span>
+          <span class="ptag">💻 Digital Literacy</span>
+          <span class="ptag">🌟 Life Skills</span>
+          <span class="ptag">👩‍🏫 Mentorship</span>
+        </div>
+        <div style="margin-top:22px;"><a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn btn-green">Support This Project</a></div>
+      </div>
+    </div>
+
+    <!-- JEEV -->
+    <div class="proj-full reveal">
+      <div class="proj-thumb-lg" style="background:linear-gradient(135deg,#FEF6E4,#F5C84250)">🐾</div>
+      <div class="proj-detail">
+        <div class="kicker" style="color:#D4961A">Project Jeev · Animal Welfare</div>
+        <h2>Empowering Lives, Spreading Compassion</h2>
+        <p>Project Jeev is rooted in the belief that compassion must extend to all living beings. We operate dedicated animal welfare drives that include rescue operations, medical care, and regular feeding programs for stray and injured animals. Our volunteer network feeds over 50 stray animals daily and advocates for animal rights and protection across communities.</p>
+        <div class="proj-metrics">
+          <div class="pm"><div class="pv" style="color:#D4961A">50+</div><div class="pk">Animals Fed Daily</div></div>
+          <div class="pm"><div class="pv" style="color:#D4961A">Rescue</div><div class="pk">Operations</div></div>
+          <div class="pm"><div class="pv" style="color:#D4961A">Medical</div><div class="pk">Care Provided</div></div>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">🐕 Animal Rescue</span>
+          <span class="ptag">🏥 Medical Care</span>
+          <span class="ptag">🥣 Feeding Programs</span>
+        </div>
+        <div style="margin-top:22px;"><a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn btn-primary" style="background:#D4961A">Support This Project</a></div>
+      </div>
+    </div>
+
+    <!-- UDAAN -->
+    <div class="proj-full reveal">
+      <div class="proj-thumb-lg" style="background:linear-gradient(135deg,#F0E8FA,#9B59B650)">👩‍💼</div>
+      <div class="proj-detail">
+        <div class="kicker" style="color:#8E44AD">Project Udaan · Women Empowerment</div>
+        <h2>Soaring Towards a Brighter Future</h2>
+        <p>Project Udaan is a comprehensive women empowerment initiative that collaborates with self-help groups in rural areas to provide practical skill development, financial literacy, and menstrual hygiene awareness. By equipping women with knowledge and marketable skills, we enable them to achieve financial independence and become leaders within their communities.</p>
+        <div class="proj-metrics">
+          <div class="pm"><div class="pv" style="color:#8E44AD">SHG</div><div class="pk">Partnerships</div></div>
+          <div class="pm"><div class="pv" style="color:#8E44AD">Rural</div><div class="pk">Communities</div></div>
+          <div class="pm"><div class="pv" style="color:#8E44AD">Skills</div><div class="pk">+ Finance</div></div>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">💪 Skill Development</span>
+          <span class="ptag">💰 Financial Literacy</span>
+          <span class="ptag">🌺 Hygiene Awareness</span>
+          <span class="ptag">🏘️ Rural Outreach</span>
+        </div>
+        <div style="margin-top:22px;"><a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn btn-primary" style="background:#8E44AD">Support This Project</a></div>
+      </div>
+    </div>
+
+    <!-- PRAKRITI -->
+    <div class="proj-full reveal">
+      <div class="proj-thumb-lg" style="background:linear-gradient(135deg,#E8F5E9,#2E665250)">🌿</div>
+      <div class="proj-detail">
+        <div class="kicker" style="color:var(--green-mid)">Project Prakriti · Environment</div>
+        <h2>Plant for a Better Tomorrow</h2>
+        <p>Project Prakriti is our commitment to the planet. Through large-scale tree plantation drives, environmental awareness campaigns, and support for eco-friendly agriculture, we work to conserve India's natural resources for future generations. We have already planted over 20,000 saplings and continue to expand our green footprint across the country.</p>
+        <div class="proj-metrics">
+          <div class="pm"><div class="pv" style="color:var(--green-mid)">20,000+</div><div class="pk">Saplings Planted</div></div>
+          <div class="pm"><div class="pv" style="color:var(--green-mid)">Eco</div><div class="pk">Agriculture</div></div>
+          <div class="pm"><div class="pv" style="color:var(--green-mid)">Mission</div><div class="pk">LIFE</div></div>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">🌱 Tree Plantation</span>
+          <span class="ptag">♻️ Sustainability</span>
+          <span class="ptag">🌾 Eco Agriculture</span>
+          <span class="ptag">💧 Water Conservation</span>
+        </div>
+        <div style="margin-top:22px;"><a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn btn-green">Support This Project</a></div>
+      </div>
+    </div>
+
+    <!-- VIKAS -->
+    <div class="proj-full reveal">
+      <div class="proj-thumb-lg" style="background:linear-gradient(135deg,#E8F0FE,#3B5BDB50)">🛠️</div>
+      <div class="proj-detail">
+        <div class="kicker" style="color:#3B5BDB">Project Vikas · Skill Development</div>
+        <h2>Building Skills, Building Futures</h2>
+        <p>Project Vikas is our flagship skill development and internship programme that has transformed the careers of over 30,000 young people in four years. We offer structured internships across data operations, finance, research, content writing, digital marketing, social work, and more — giving participants real-world experience and career-ready skills to thrive in competitive markets.</p>
+        <div class="proj-metrics">
+          <div class="pm"><div class="pv" style="color:#3B5BDB">30,000+</div><div class="pk">Interns Trained</div></div>
+          <div class="pm"><div class="pv" style="color:#3B5BDB">4+</div><div class="pk">Years Running</div></div>
+          <div class="pm"><div class="pv" style="color:#3B5BDB">8+</div><div class="pk">Skill Tracks</div></div>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">📊 Data Operations</span>
+          <span class="ptag">💹 Finance</span>
+          <span class="ptag">✍️ Content Writing</span>
+          <span class="ptag">📱 Digital Marketing</span>
+          <span class="ptag">🤝 Social Work</span>
+        </div>
+        <div style="margin-top:22px;"><a href="https://forms.gle/AB4c1hLaDDmtrKGU7" target="_blank" class="btn btn-primary" style="background:#3B5BDB">Apply for Internship</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--amber) 0%,var(--green-deep) 100%);padding:80px 6%;text-align:center;">
+  <div style="max-width:600px;margin:0 auto;" class="reveal">
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.4rem;color:#fff;margin-bottom:14px;">Support Our Causes</h2>
+    <p style="color:rgba(255,255,255,.82);font-size:1rem;line-height:1.75;margin-bottom:36px;">Every contribution, no matter the size, directly funds these six transformative projects changing thousands of lives across India.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn btn-white">💛 Donate Now</a>
+      <a href="https://forms.gle/AB4c1hLaDDmtrKGU7" target="_blank" class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);">🙌 Volunteer</a>
+    </div>
+  </div>
+</section>
+
+<div class="newsletter"><h3>Stay Connected with Our Mission</h3><p>Get updates on our projects, events, and impact stories delivered to your inbox.</p><div class="nl-form"><input type="email" placeholder="Your email address"/><button class="btn btn-primary">Subscribe</button></div></div>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo-wrap" style="text-decoration:none"><div class="logo-icon">🤝</div><div><div class="logo-text" style="color:#fff">InAmigos Foundation</div><div class="logo-sub" style="color:rgba(255,255,255,.45)">Empowering Lives Since 2020</div></div></a><p>A Section 8 non-profit dedicated to education, food security, women empowerment, animal welfare and environmental conservation across India.</p></div>
+    <div><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Projects</h4><ul><li><a href="projects.html">Project Seva</a></li><li><a href="projects.html">BachpanSala</a></li><li><a href="projects.html">Project Jeev</a></li><li><a href="projects.html">Project Udaan</a></li><li><a href="projects.html">Project Prakriti</a></li><li><a href="projects.html">Project Vikas</a></li></ul></div>
+    <div><h4>Contact</h4><div class="footer-contact"><div class="fc-item">📍 <span>Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, CG — 495555</span></div><div class="fc-item">📧 <a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a></div><div class="fc-item">📞 <a href="tel:+916267309902">+91 626 730 9902</a></div></div></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 InAmigos Foundation. All Rights Reserved.</p><div class="social-row"><a href="https://www.instagram.com/inamigos/" target="_blank" class="social-btn">📸</a><a href="https://www.facebook.com/inamigos.inamigos" target="_blank" class="social-btn">👥</a><a href="https://www.linkedin.com/company/inamigos-foundation/" target="_blank" class="social-btn">💼</a><a href="mailto:support@inamigosfoundation.org.in" class="social-btn">✉️</a></div></div>
+</footer>
+<script src="main.js"></script>
+<script>
+  document.querySelectorAll('.fb').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.fb').forEach(b => b.classList.remove('on'));
+      this.classList.add('on');
+    });
+  });
+</script>
+</body></html>

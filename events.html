@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Events — InAmigos Foundation</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Event Cards ── */
+    .events-layout { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: start; }
+
+    .event-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm); overflow: hidden; display: flex;
+      transition: transform .25s, box-shadow .25s; margin-bottom: 28px;
+    }
+    .event-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .ev-date-col {
+      min-width: 90px; background: var(--green-deep);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 16px; text-align: center; flex-shrink: 0;
+    }
+    .ev-day   { font-family: 'Playfair Display',serif; font-size: 2.2rem; font-weight: 900; color: var(--amber-light); line-height: 1; }
+    .ev-month { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.7); margin-top: 4px; }
+    .ev-year  { font-size: .65rem; color: rgba(255,255,255,.45); margin-top: 2px; }
+
+    .ev-thumb { width: 200px; flex-shrink: 0; overflow: hidden; }
+    .ev-thumb img { width:100%; height:100%; object-fit:cover; transition:transform .35s; }
+    .event-card:hover .ev-thumb img { transform: scale(1.06); }
+
+    .ev-body { padding: 28px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .ev-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ev-tag {
+      font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 4px;
+    }
+    .tag-community { background: rgba(76,148,117,.12); color: var(--green-mid); }
+    .tag-education  { background: rgba(224,123,57,.12); color: var(--amber-dark); }
+    .tag-health     { background: rgba(59,91,219,.1); color: #3B5BDB; }
+    .tag-upcoming   { background: rgba(30,64,53,.08); color: var(--green-deep); }
+    .tag-completed  { background: rgba(100,100,100,.08); color: #888; }
+
+    .ev-body h3 { font-size: 1.2rem; color: var(--green-deep); margin-bottom: 10px; line-height: 1.3; }
+    .ev-body p  { font-size: .87rem; color: var(--ink-muted); line-height: 1.7; flex:1; }
+    .ev-meta {
+      display: flex; gap: 18px; margin-top: 16px; padding-top: 16px;
+      border-top: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .ev-meta-item { display: flex; gap: 6px; align-items: center; font-size: .78rem; color: var(--ink-muted); }
+
+    /* ── Sidebar ── */
+    .sidebar { position: sticky; top: 90px; }
+    .sidebar-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 24px;
+    }
+    .sidebar-card h4 { font-size: 1rem; color: var(--green-deep); margin-bottom: 18px; }
+    .upcoming-mini {
+      display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .upcoming-mini:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .um-date { width: 44px; text-align: center; flex-shrink: 0; }
+    .um-date .d { font-family: 'Playfair Display',serif; font-size: 1.3rem; font-weight: 700; color: var(--amber); line-height: 1; }
+    .um-date .m { font-size: .65rem; text-transform: uppercase; color: var(--ink-light); }
+    .um-info h5 { font-size: .85rem; color: var(--green-deep); line-height: 1.3; margin-bottom: 4px; }
+    .um-info span { font-size: .75rem; color: var(--ink-muted); }
+
+    .cat-pill {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 8px;
+      background: var(--cream); cursor: pointer; transition: background .2s;
+      font-size: .85rem; color: var(--ink-muted); text-decoration: none;
+    }
+    .cat-pill:hover { background: var(--amber-pale); color: var(--amber); }
+    .cat-pill .count { background: var(--amber); color: #fff; font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 50px; }
+
+    /* ── Past events grid ── */
+    .past-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
+    .past-card {
+      background: var(--white); border-radius: var(--radius-md); overflow: hidden;
+      box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s;
+    }
+    .past-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .past-img { height: 160px; overflow: hidden; }
+    .past-img img { width:100%; height:100%; object-fit:cover; transition:transform .35s; }
+    .past-card:hover .past-img img { transform: scale(1.06); }
+    .past-body { padding: 18px; }
+    .past-body .date { font-size:.72rem; color:var(--amber); font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+    .past-body h4 { font-size:.95rem; color:var(--green-deep); margin-bottom:8px; line-height:1.3; }
+    .past-body p  { font-size:.82rem; color:var(--ink-muted); line-height:1.6; }
+
+    @media(max-width:960px){ .events-layout { grid-template-columns:1fr; } .sidebar { position:static; } }
+    @media(max-width:640px){ .event-card { flex-direction:column; } .ev-thumb { width:100%; height:180px; } .ev-date-col { flex-direction:row; gap:12px; padding:14px 20px; } .past-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <a href="index.html" class="logo-wrap">
+    <div class="logo-icon">🤝</div>
+    <div><div class="logo-text">InAmigos Foundation</div><div class="logo-sub">Empowering Lives Since 2020</div></div>
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="events.html" class="active">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="volunteers.html">Volunteers</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn-nav">Donate ❤️</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a>
+  <a href="events.html" class="active">Events</a><a href="gallery.html">Gallery</a>
+  <a href="volunteers.html">Volunteers</a><a href="contact.html">Contact</a>
+  <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn-nav">Donate ❤️</a>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Events</span></div>
+  <h1>Campaigns &amp; <em>Events</em></h1>
+  <p>From national awareness days to local drives — see every initiative we've run across India.</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="pad" style="background:var(--cream);">
+  <div class="container">
+    <div class="events-layout">
+
+      <!-- LEFT: Event List -->
+      <div>
+        <div class="reveal">
+          <div class="section-tag">Upcoming</div>
+          <h2 class="section-title" style="margin-bottom:32px;">Don't Miss <em>These</em></h2>
+        </div>
+
+        <!-- Upcoming Event 1 -->
+        <div class="event-card reveal">
+          <div class="ev-date-col">
+            <div class="ev-day">05</div><div class="ev-month">Jun</div><div class="ev-year">2025</div>
+          </div>
+          <div class="ev-thumb">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=80" alt="World Environment Day"/>
+          </div>
+          <div class="ev-body">
+            <div class="ev-tags">
+              <span class="ev-tag tag-community">🌍 Environment</span>
+              <span class="ev-tag tag-upcoming">Upcoming</span>
+            </div>
+            <h3>World Environment Day 2025 — Project Prakriti Drive</h3>
+            <p>Join us as we organise a mass tree-plantation drive and cleanliness walk across Bilaspur. Volunteers from all 28 states are encouraged to run local chapters of the event under #InAmigos.</p>
+            <div class="ev-meta">
+              <div class="ev-meta-item">📅 5 June 2025</div>
+              <div class="ev-meta-item">📍 Bilaspur, CG + Online</div>
+              <div class="ev-meta-item">👥 All Volunteers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Event 2 -->
+        <div class="event-card reveal">
+          <div class="ev-date-col">
+            <div class="ev-day">12</div><div class="ev-month">Jul</div><div class="ev-year">2025</div>
+          </div>
+          <div class="ev-thumb">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80" alt="BachpanSala"/>
+          </div>
+          <div class="ev-body">
+            <div class="ev-tags">
+              <span class="ev-tag tag-education">📚 Education</span>
+              <span class="ev-tag tag-upcoming">Upcoming</span>
+            </div>
+            <h3>BachpanSala Annual Learning Mela 2025</h3>
+            <p>A celebration of learning — featuring storytelling sessions, drawing competitions, prize distribution and free distribution of school stationery kits to underprivileged children.</p>
+            <div class="ev-meta">
+              <div class="ev-meta-item">📅 12 July 2025</div>
+              <div class="ev-meta-item">📍 Chhattisgarh</div>
+              <div class="ev-meta-item">🎒 Children + Families</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="reveal" style="margin:44px 0 32px;">
+          <div class="section-tag">Past Events</div>
+          <h2 class="section-title">What We've <em>Done</em></h2>
+        </div>
+
+        <!-- Past Event 1 -->
+        <div class="event-card reveal">
+          <div class="ev-date-col">
+            <div class="ev-day">22</div><div class="ev-month">Mar</div><div class="ev-year">2025</div>
+          </div>
+          <div class="ev-thumb">
+            <img src="https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg" alt="World Water Day"
+                 onerror="this.src='https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&q=80'"/>
+          </div>
+          <div class="ev-body">
+            <div class="ev-tags">
+              <span class="ev-tag tag-community">💧 Community</span>
+              <span class="ev-tag tag-completed">Completed</span>
+            </div>
+            <h3>World Water Day 2025</h3>
+            <p>Highlighting the critical importance of water conservation and collective action to ensure clean, safe water for all communities across India. Volunteers organised awareness workshops, poster drives and community discussions.</p>
+            <div class="ev-meta">
+              <div class="ev-meta-item">📅 22 March 2025</div>
+              <div class="ev-meta-item">📍 Pan-India</div>
+              <div class="ev-meta-item">✅ Completed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Past Event 2 -->
+        <div class="event-card reveal">
+          <div class="ev-date-col">
+            <div class="ev-day">20</div><div class="ev-month">Mar</div><div class="ev-year">2025</div>
+          </div>
+          <div class="ev-thumb">
+            <img src="https://inamigosfoundation.org.in/public/storage/events/1738135259.jpeg" alt="Day of Happiness"
+                 onerror="this.src='https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400&q=80'"/>
+          </div>
+          <div class="ev-body">
+            <div class="ev-tags">
+              <span class="ev-tag tag-community">😊 Community</span>
+              <span class="ev-tag tag-completed">Completed</span>
+            </div>
+            <h3>International Day of Happiness 2025</h3>
+            <p>Spreading joy, positivity, and well-being through engaging activities and inspiring community discussions. Our volunteers spread smiles with food distribution and game activities for children.</p>
+            <div class="ev-meta">
+              <div class="ev-meta-item">📅 20 March 2025</div>
+              <div class="ev-meta-item">📍 Multiple Cities</div>
+              <div class="ev-meta-item">✅ Completed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Past Event 3 -->
+        <div class="event-card reveal">
+          <div class="ev-date-col">
+            <div class="ev-day">11</div><div class="ev-month">Feb</div><div class="ev-year">2025</div>
+          </div>
+          <div class="ev-thumb">
+            <img src="https://inamigosfoundation.org.in/public/storage/events/1738134836.jpeg" alt="Women in Science"
+                 onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80'"/>
+          </div>
+          <div class="ev-body">
+            <div class="ev-tags">
+              <span class="ev-tag tag-education">🔬 Education</span>
+              <span class="ev-tag tag-completed">Completed</span>
+            </div>
+            <h3>International Day of Women &amp; Girls in Science 2025</h3>
+            <p>Celebrating the achievements of women in STEM and inspiring young girls to pursue careers in science, technology and research. Panel discussions, workshops and mentorship sessions were conducted.</p>
+            <div class="ev-meta">
+              <div class="ev-meta-item">📅 11 Feb 2025</div>
+              <div class="ev-meta-item">📍 Online + Offline</div>
+              <div class="ev-meta-item">✅ Completed</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /left -->
+
+      <!-- RIGHT: Sidebar -->
+      <aside class="sidebar reveal">
+        <!-- Quick Summary -->
+        <div class="sidebar-card">
+          <h4>📅 Upcoming This Month</h4>
+          <div class="upcoming-mini">
+            <div class="um-date"><div class="d">05</div><div class="m">Jun</div></div>
+            <div class="um-info"><h5>World Environment Day Drive</h5><span>📍 Bilaspur + Online</span></div>
+          </div>
+          <div class="upcoming-mini">
+            <div class="um-date"><div class="d">12</div><div class="m">Jul</div></div>
+            <div class="um-info"><h5>BachpanSala Learning Mela</h5><span>📍 Chhattisgarh</span></div>
+          </div>
+          <a href="https://forms.gle/AB4c1hLaDDmtrKGU7" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:18px;">Register as Volunteer</a>
+        </div>
+
+        <!-- Event Categories -->
+        <div class="sidebar-card">
+          <h4>🗂️ By Category</h4>
+          <a class="cat-pill" href="#">💧 Community <span class="count">4</span></a>
+          <a class="cat-pill" href="#">📚 Education <span class="count">3</span></a>
+          <a class="cat-pill" href="#">🌍 Environment <span class="count">2</span></a>
+          <a class="cat-pill" href="#">👩 Women Empowerment <span class="count">2</span></a>
+          <a class="cat-pill" href="#">🐾 Animal Welfare <span class="count">1</span></a>
+        </div>
+
+        <!-- Share CTA -->
+        <div class="sidebar-card" style="background:var(--green-deep);color:#fff;">
+          <h4 style="color:rgba(255,255,255,.45);">Spread the Word</h4>
+          <p style="font-size:.87rem;color:rgba(255,255,255,.75);margin-bottom:16px;line-height:1.7;">Use <strong style="color:var(--amber-light);">#InAmigos</strong> on Instagram, Facebook or LinkedIn to share these campaigns and multiply the impact.</p>
+          <a href="https://www.instagram.com/inamigos/" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">📸 Follow @inamigos</a>
+        </div>
+
+        <!-- Donate -->
+        <div class="sidebar-card" style="background:var(--amber-pale);border:1.5px solid rgba(224,123,57,.2);">
+          <h4 style="color:var(--green-deep);">💛 Support an Event</h4>
+          <p style="font-size:.87rem;color:var(--ink-muted);margin-bottom:16px;line-height:1.7;">Your donation funds logistics, materials and reach of our on-ground events for communities in need.</p>
+          <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn btn-green btn-sm" style="width:100%;justify-content:center;">Donate Now</a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo-wrap" style="text-decoration:none;">
+        <div class="logo-icon">🤝</div>
+        <div><div class="logo-text" style="color:#fff;">InAmigos Foundation</div><div class="logo-sub" style="color:rgba(255,255,255,.45);">Empowering Lives Since 2020</div></div>
+      </a>
+      <p>A Section 8 registered non-profit working across education, food, women empowerment, animal welfare and the environment.</p>
+    </div>
+    <div><h4>Navigate</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li>
+      <li><a href="gallery.html">Gallery</a></li><li><a href="volunteers.html">Volunteers</a></li>
+    </ul></div>
+    <div><h4>Projects</h4><ul>
+      <li><a href="projects.html">Project Seva</a></li><li><a href="projects.html">BachpanSala</a></li>
+      <li><a href="projects.html">Project Jeev</a></li><li><a href="projects.html">Project Udaan</a></li>
+      <li><a href="projects.html">Project Prakriti</a></li><li><a href="projects.html">Project Vikas</a></li>
+    </ul></div>
+    <div><h4>Contact</h4><div class="footer-contact">
+      <div class="fc-item">📍 <span>Ward No.5, Sipat Ujwal Nagar, Bilaspur, CG — 495555</span></div>
+      <div class="fc-item">📧 <a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a></div>
+      <div class="fc-item">📞 <a href="tel:+916267309902">+91 626 730 9902</a></div>
+    </div></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 InAmigos Foundation. All Rights Reserved.</p>
+    <div class="social-row">
+      <a href="https://www.instagram.com/inamigos/" target="_blank" class="social-btn">📸</a>
+      <a href="https://www.facebook.com/inamigos.inamigos" target="_blank" class="social-btn">👥</a>
+      <a href="https://www.linkedin.com/company/inamigos-foundation/" target="_blank" class="social-btn">💼</a>
+      <a href="mailto:support@inamigosfoundation.org.in" class="social-btn">✉️</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
