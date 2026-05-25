@@ -105,7 +105,9 @@ CSS3	Styling & Layout
 JavaScript (ES6)	Interactivity
 Intersection Observer API	Scroll Animations
 Google Fonts	Typography
+
 📄 Pages Description
+
 🏠 Home Page (index.html)
 
 Contains:
@@ -238,23 +240,12 @@ Responsive design
 Minimal JavaScript
 Organized file structure
 
-📷 Screenshots Suggestions
-
-Recommended screenshots for documentation:
-
-Home page hero section
-Mobile responsive layout
-Projects page
-Events section
-Gallery section
-Volunteer page
-Contact form
-Animated statistics section
-
 👨‍💻 Developer Notes
 
 Developer Name: Manan Sharma
+
 Linkedin : https://www.linkedin.com/in/manan-sharma-24ab20229/
+
 Github : https://github.com/Mantechie/
 
 This project is suitable for:
@@ -296,7 +287,9 @@ Submit a pull request
 
 For project-related queries:
 Organization: InAmigos Foundation  
+
 Website: InAmigos Foundation Official Website : https://inamigosfoundation.org.in/ 
+
 Live Demo: https://inamigos-webapp.netlify.app/
 
 ⭐ Acknowledgements
