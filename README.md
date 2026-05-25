@@ -19,6 +19,7 @@ CSS3 for styling and responsive design
 Vanilla JavaScript for interactivity and animations
 
 📂 Project Structure
+
 InAmigos-Foundation/
 │
 ├── index.html          # Home page
@@ -28,7 +29,7 @@ InAmigos-Foundation/
 ├── gallery.html        # Gallery page
 ├── volunteers.html     # Volunteers page
 ├── contact.html        # Contact page
-│
+|
 ├── style.css           # Shared stylesheet
 ├── main.js             # Shared JavaScript functionality
 │
