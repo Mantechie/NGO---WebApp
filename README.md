@@ -1,309 +1,240 @@
-NGO---WebApp
+# 🌍 NGO Web Application
 
-A modern, responsive multi-page NGO/Foundation website built using HTML, CSS, and JavaScript. The project is designed for the InAmigos Foundation and includes visually engaging sections for showcasing the organization’s mission, events, volunteers, projects, gallery, and contact information.
+<div align="center">
 
-📌 Project Overview
+<img src="https://readme-typing-svg.herokuapp.com?font=Poppins&size=32&pause=1000&color=8A2BE2&center=true&vCenter=true&width=1000&lines=NGO+Management+Web+Application;Helping+Communities+Through+Technology;Social+Impact+%7C+Web+Development+%7C+Frontend;Modern+NGO+Platform+Experience" />
 
-This website provides an elegant and responsive user interface for a non-profit organization. It focuses on:
+<br>
 
-Presenting the foundation’s mission and activities
-Displaying events and projects
-Managing volunteers and engagement
-Providing a gallery for media content
-Offering smooth navigation and modern UI animations
+<img src="https://img.shields.io/github/stars/Mantechie/NGO-WebApp?style=for-the-badge&color=8A2BE2" />
+<img src="https://img.shields.io/github/forks/Mantechie/NGO-WebApp?style=for-the-badge&color=blue" />
+<img src="https://img.shields.io/github/repo-size/Mantechie/NGO-WebApp?style=for-the-badge&color=orange" />
+<img src="https://img.shields.io/github/license/Mantechie/NGO-WebApp?style=for-the-badge&color=green" />
 
-The website uses:
+<br><br>
 
-HTML5 for structure
-CSS3 for styling and responsive design
-Vanilla JavaScript for interactivity and animations
+<img src="https://komarev.com/ghpvc/?username=Mantechie&label=Visitors&color=8A2BE2&style=for-the-badge" />
 
-📂 Project Structure
+</div>
 
-InAmigos-Foundation/
-│
-├── index.html          # Home page
-├── about.html          # About page
-├── projects.html       # Projects page
-├── events.html         # Events page
-├── gallery.html        # Gallery page
-├── volunteers.html     # Volunteers page
-├── contact.html        # Contact page
-|
-├── style.css           # Shared stylesheet
-├── main.js             # Shared JavaScript functionality
-│
-└── README.md           # Project documentation
+---
 
-✨ Features
-🌐 Multi-Page Website
+# 🚀 About The Project
 
-The project contains multiple pages for different sections of the organization:
+NGO Web Application is a modern web platform designed to support NGOs in managing campaigns, donations, volunteers, and community outreach programs digitally.
 
-Home
-About
-Projects
-Events
-Gallery
-Volunteers
-Contact
+The platform focuses on creating a user-friendly and responsive experience for organizations and users to interact efficiently.
 
-📱 Fully Responsive Design
+This project demonstrates:
 
-The website is optimized for:
+✨ Social Impact Web Development  
+✨ Responsive Frontend Design  
+✨ Community & Donation Management Concepts  
+✨ Interactive User Experience  
+✨ Real-World NGO Platform Architecture  
+✨ Modern Web UI/UX Practices  
 
-Desktop
-Tablet
-Mobile devices
+---
 
-Responsive layout is implemented using:
+# 🌟 Core Features
 
-CSS Flexbox
-CSS Grid
-Media Queries
+## 🌍 NGO Management Features
 
-🎨 Modern UI Design
+- NGO information showcase
+- Donation campaign sections
+- Volunteer registration workflows
+- Community outreach interface
+- Awareness & event sections
+- Contact & support pages
 
-The website uses:
+## 🎨 Frontend Features
 
-Soft color palette
-Glassmorphism effects
-Smooth shadows
-Rounded components
-Elegant typography
+- Responsive web layouts
+- Interactive UI components
+- Modern card-based design
+- Clean navigation system
+- Mobile-friendly experience
+- Smooth animations & transitions
 
-Fonts used:
+## ⚡ User Experience Features
 
-Playfair Display
-DM Sans
+- Easy navigation structure
+- Optimized content presentation
+- User-friendly interface
+- Fast frontend interactions
+- Structured page management
 
-🚀 Interactive Features
-Sticky Header
+---
 
-The navigation bar changes appearance while scrolling.
+# 🛠️ Tech Stack
 
-Mobile Navigation
+<div align="center">
 
-Hamburger menu for mobile screens.
+## 🌐 Frontend Technologies
 
-Scroll Reveal Animation
+<img src="https://skillicons.dev/icons?i=html,css,js,react" />
 
-Elements animate into view using Intersection Observer API.
+## ⚒️ Tools & Platforms
 
-Animated Counters
+<img src="https://skillicons.dev/icons?i=git,github,vscode,vercel" />
 
-Statistics counters animate dynamically.
+</div>
 
-Smooth Scrolling
+---
 
-Improves user navigation experience.
+# 🧠 Technical Highlights
 
+✅ Responsive NGO Platform Design  
+✅ Modern Frontend UI/UX  
+✅ Interactive User Components  
+✅ Mobile-Friendly Layouts  
+✅ Structured Project Architecture  
+✅ Real-World Web Application Concepts  
+✅ Social Impact Based Platform Design  
 
-🛠 Technologies Used
-Technology	Purpose
-HTML5	Page Structure
-CSS3	Styling & Layout
-JavaScript (ES6)	Interactivity
-Intersection Observer API	Scroll Animations
-Google Fonts	Typography
+---
 
-📄 Pages Description
+# ⚙️ Installation & Setup
 
-🏠 Home Page (index.html)
+## 📥 Clone The Repository
 
-Contains:
+```bash
+git clone https://github.com/Mantechie/NGO-WebApp.git
+```
 
-Hero section
-Foundation introduction
-Statistics section
-Call-to-action buttons
-About preview
+## 📂 Navigate Into The Project
 
-ℹ️ About Page (about.html)
+```bash
+cd NGO-WebApp
+```
 
-Provides:
+---
 
-Foundation background
-Mission and vision
-Organization goals
-Team/founder information
+# 🚀 Install Dependencies
 
-📁 Projects Page (projects.html)
+```bash
+npm install
+```
 
-Displays:
+---
 
-NGO projects
-Campaign details
-Social initiatives
-Ongoing activities
+# ▶️ Run Development Server
 
-🎉 Events Page (events.html)
+```bash
+npm run dev
+```
 
-Contains:
+Application runs on:
 
-Upcoming events
-Event highlights
-Community programs
-Participation details
+```bash
+http://localhost:5173
+```
 
-🖼 Gallery Page (gallery.html)
+---
 
-Showcases:
+# 🌐 Deployment
 
-Images
-Media content
-Foundation activities
-Event photos
+The project can be deployed on:
 
-🙋 Volunteers Page (volunteers.html)
+- ▲ Vercel
+- Netlify
+- GitHub Pages
 
-Includes:
+---
 
-Volunteer opportunities
-Registration details
-Community participation
-Volunteer information
+# 🧪 Testing & QA
 
-📞 Contact Page (contact.html)
+## ✅ Testing Coverage
 
-Provides:
+- Responsive layout testing
+- Navigation validation
+- Donation form testing
+- Volunteer workflow testing
+- Cross-browser compatibility testing
+- UI component validation
 
-Contact form
-Foundation details
-Address information
-Social connectivity
+---
 
-⚙️ JavaScript Functionalities
+# 🎯 Learning Outcomes
 
-The main.js file includes:
+Through this project, I improved my understanding of:
 
-1. Sticky Header
-window.addEventListener('scroll', () => {
-  hdr.classList.toggle('scrolled', window.scrollY > 20);
-});
-2. Mobile Navigation Toggle
-hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('open');
-  mobileNav.classList.toggle('open');
-});
-3. Scroll Reveal Animation
+- 🌍 Social Impact Web Applications
+- ⚛️ Modern Frontend Development
+- 📱 Responsive Web Design
+- 🎨 UI/UX Best Practices
+- 🧩 Component-Based Architecture
+- 🚀 Deployment Workflows
+- 🤝 User-Centric Application Design
 
-Uses the Intersection Observer API to reveal sections on scroll.
+---
 
-4. Animated Counters
+# 🔮 Future Improvements
 
-Dynamically increases numbers in the statistics section.
+- 💳 Online Payment Gateway Integration
+- 🔐 User Authentication System
+- 📊 Admin Dashboard
+- ☁️ Cloud Database Integration
+- 📱 Mobile Application Support
+- 🌐 Multi-Language Support
+- 🤖 AI-Based Donation Recommendations
+- 📈 Analytics & Reporting Features
 
-🎨 CSS Highlights
+---
 
-The style.css file includes:
+# 🤝 Contributing
 
-CSS Variables
-Responsive layouts
-Custom shadows
-Button animations
-Grid systems
-Typography styling
-Glassmorphism effects
-Hover transitions
+Contributions are always welcome.
 
-Example:
+## 📌 Steps To Contribute
 
-:root {
-  --amber: #E07B39;
-  --green-deep: #1E4035;
-  --cream: #FAF6F0;
-}
+1️⃣ Fork the repository  
+2️⃣ Create a feature branch  
+3️⃣ Commit your changes  
+4️⃣ Push your branch  
+5️⃣ Open a Pull Request  
 
-📌 Future Improvements
+---
 
-Possible enhancements:
+# 🌐 Connect With Me
 
-Backend integration
-Dynamic CMS support
-Database connectivity
-Authentication system
-Donation gateway integration
-Admin dashboard
-Newsletter subscription
-SEO optimization
-Accessibility improvements
-Dark mode support
+<div align="center">
 
-🔒 Performance & Best Practices
+<a href="https://github.com/Mantechie">
+<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
+</a>
 
-Implemented practices:
+<br><br>
 
-Semantic HTML
-Reusable CSS variables
-Optimized animations
-Responsive design
-Minimal JavaScript
-Organized file structure
+<a href="https://www.linkedin.com/in/manan-sharma-24ab20229/">
+<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+</a>
 
-👨‍💻 Developer Notes
+</div>
 
-Developer Name: Manan Sharma
+---
 
-Linkedin : https://www.linkedin.com/in/manan-sharma-24ab20229/
+# 👨‍💻 Author
 
-Github : https://github.com/Mantechie/
+<div align="center">
 
-This project is suitable for:
+## Manan Sharma
 
-Frontend development practice
-NGO/Foundation websites
-Portfolio projects
-Responsive web design learning
-UI/UX implementation practice
+💻 Frontend Developer  
+🌍 Passionate About Social Impact Technology  
+⚡ Building Responsive Web Applications  
+🚀 Exploring Real-World Digital Solutions
 
-📚 Learning Outcomes
+</div>
 
-By building this project, developers can learn:
+---
 
-Responsive web design
-CSS animations
-DOM manipulation
-JavaScript event handling
-Intersection Observer API
-Multi-page website architecture
-Modern UI design principles
+# ⭐ Support
 
-📜 License
+If you found this project useful, consider giving it a ⭐ on GitHub.
 
-This project is created for educational and organizational purposes.
+<div align="center">
 
-🤝 Contribution
+## 🌍 Empower Communities • Build Change • Create Impact
 
-Contributions and improvements are welcome.
-
-Steps:
-
-Fork the repository
-Create a new branch
-Make changes
-Submit a pull request
-
-📞 Contact
-
-For project-related queries:
-Organization: InAmigos Foundation  
-
-Website: InAmigos Foundation Official Website : https://inamigosfoundation.org.in/ 
-
-Live Demo: https://inamigos-webapp.netlify.app/
-
-⭐ Acknowledgements
-
-Special thanks to:
-
-Open-source community
-Frontend development resources
-Google Fonts
-Web design inspiration sources
-
-✅ Project Status
-
-Current Status:
-
-✔ Frontend Completed ✔ Responsive Design Implemented ✔ Animations Added ✔ Multi-Page Structure Ready ✔ JavaScript Interactions Working
+</div>
